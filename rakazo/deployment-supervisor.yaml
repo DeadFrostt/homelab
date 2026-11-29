@@ -129,6 +129,10 @@ spec:
               subPath: index.ts
               readOnly: true
             - name: runtime
+              mountPath: /app/infra/sandboxes/supervisor/src/context.ts
+              subPath: context.ts
+              readOnly: true
+            - name: runtime
               mountPath: /app/infra/sandboxes/supervisor/src/computer-spec.ts
               subPath: computer-spec.ts
               readOnly: true
@@ -137,8 +141,20 @@ spec:
               subPath: native-runtime.ts
               readOnly: true
             - name: runtime
+              mountPath: /app/infra/sandboxes/supervisor/src/egress.ts
+              subPath: egress.ts
+              readOnly: true
+            - name: runtime
               mountPath: /app/infra/sandboxes/supervisor/src/egress-probe.ts
               subPath: egress-probe.ts
+              readOnly: true
+            - name: runtime
+              mountPath: /app/infra/sandboxes/supervisor/src/networks.ts
+              subPath: networks.ts
+              readOnly: true
+            - name: runtime
+              mountPath: /app/infra/sandboxes/supervisor/src/routes.ts
+              subPath: routes.ts
               readOnly: true
           startupProbe:
             exec:
