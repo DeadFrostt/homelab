@@ -62,7 +62,7 @@ spec:
               memory: 1536Mi
           volumeMounts:
             - name: appdata
-              mountPath: /data
+              mountPath: /var/lib/docker/volumes/rakazo-trial_appdata/_data
           startupProbe:
             exec:
               command:

@@ -6,7 +6,7 @@ metadata:
   name: rakazo-config
 data:
   NODE_ENV: production
-  DATA_DIR: /data
+  DATA_DIR: /var/lib/docker/volumes/rakazo-trial_appdata/_data
   API_HOST: 127.0.0.1
   API_PORT: '3100'
   API_URL: http://127.0.0.1:3100
@@ -14,12 +14,8 @@ data:
   SANDBOX_SUPERVISOR_URL: http://127.0.0.1:7091
   SUPERVISOR_HOST: 127.0.0.1
   SUPERVISOR_PORT: '7091'
-  SANDBOX_RUNTIME: kubernetes
-  SANDBOX_SCREEN_NETWORK: routed
+  SANDBOX_SCREEN_NETWORK: published
   SANDBOX_COMPUTER_EGRESS: restricted
-  SANDBOX_COMPUTER_PROXY: socks5h://172.17.0.1:1056
-  SANDBOX_DATA_VOLUME: rakazo-trial_appdata
-  SANDBOX_DATA_HOST_PATH: /var/lib/docker/volumes/rakazo-trial_appdata/_data
   RAKAZO_COMPUTER_IMAGE: ghcr.io/elie222/rakazo/computer@sha256:a65de448b43f0668189fa05588fe7786115e0440f12f7ad3d5e3d7605078a431
   RAKAZO_COMPUTER_CPUS: '4'
   RAKAZO_COMPUTER_MEMORY: 4g

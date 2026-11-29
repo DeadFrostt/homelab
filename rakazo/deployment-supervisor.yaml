@@ -121,41 +121,9 @@ spec:
               memory: 1024Mi
           volumeMounts:
             - name: appdata
-              mountPath: /data
+              mountPath: /var/lib/docker/volumes/rakazo-trial_appdata/_data
             - name: docker
               mountPath: /var/run/docker.sock
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/index.ts
-              subPath: index.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/context.ts
-              subPath: context.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/computer-spec.ts
-              subPath: computer-spec.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/native-runtime.ts
-              subPath: native-runtime.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/egress.ts
-              subPath: egress.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/egress-probe.ts
-              subPath: egress-probe.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/networks.ts
-              subPath: networks.ts
-              readOnly: true
-            - name: runtime
-              mountPath: /app/infra/sandboxes/supervisor/src/routes.ts
-              subPath: routes.ts
-              readOnly: true
           startupProbe:
             exec:
               command:
@@ -272,9 +240,6 @@ spec:
           hostPath:
             path: /run/docker.sock
             type: Socket
-        - name: runtime
-          configMap:
-            name: rakazo-native-runtime
         - name: tailscale-state
           persistentVolumeClaim:
             claimName: rakazo-tailscale-state
