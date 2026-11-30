@@ -4,7 +4,7 @@ metadata:
   name: termix
   namespace: termix
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: termix
