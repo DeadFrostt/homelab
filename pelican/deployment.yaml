@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: panel
-          image: ghcr.io/pelican/panel:latest@sha256:219045a24c160c711a18dfa964934b1c22aa3405d106826fdc0b3598863d45a8
+          image: ghcr.io/pelican/panel:latest@sha256:d29ba122d848b677785bf420da24c63eb7cf345faed8bd5f56e2769b7807d936
           ports:
             - containerPort: 80
               name: http
