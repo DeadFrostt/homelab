@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: rac
-          image: ghcr.io/goauthentik/rac:2026.8.7@sha256:2f05a3bb914f77bd57b518a2ff3d4aa5d07bb7beb86c514c95b7951e5670e025
+          image: ghcr.io/goauthentik/rac:2026.11.0@sha256:3688d2c1390260020c657eaa2ff24e57b1ecab0619782651899872c764521535
           ports:
             - containerPort: 4822
               name: guacd
