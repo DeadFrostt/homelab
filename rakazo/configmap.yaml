@@ -19,10 +19,14 @@ data:
   RAKAZO_COMPUTER_IMAGE: ghcr.io/elie222/rakazo/computer@sha256:924aa77cf4a74fb906b09561feecf191682d83ad10b720182e01824a53e18614
   RAKAZO_COMPUTER_CPUS: '4'
   RAKAZO_COMPUTER_MEMORY: 4g
+  # Swap on top of the memory ceiling so heavy builds are not OOM-killed (0 when unset).
+  RAKAZO_COMPUTER_SWAP: 2g
   RAKAZO_COMPUTER_PIDS_LIMIT: '2048'
   SANDBOX_COMPUTER_DNS: 1.1.1.1,1.0.0.1
   SANDBOX_TEAM_SCREEN_LIMIT: '2'
   DOCKER_SOCKET: /var/run/docker.sock
   LOG_FORMAT: json
+  # Bots keep up to 8 KB of notes in MEMORY.md instead of the 4 KB default.
+  RAKAZO_BOT_MEMORY_MAX_KB: '8192'
   # Fuse against runaway tool loops in a single agent turn (unset = unlimited).
   MAX_TOOL_CALLS_PER_TURN: '60'
