@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: migrate
-        image: ghcr.io/elie222/rakazo/app@sha256:9e7640c00027c5a4e84c352137ad511229af724752e2f38cc09766d0f7124cc6
+        image: ghcr.io/elie222/rakazo/app@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
         workingDir: /app
         command:
         - pnpm
