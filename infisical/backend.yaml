@@ -17,7 +17,7 @@ spec:
         kubernetes.io/hostname: yeager
       containers:
         - name: infisical
-          image: infisical/infisical:latest@sha256:5d6342838a2ffecc433d6c78c86ea7ca62ff0dab8d2fa26333bceee7ddaa5ad6
+          image: infisical/infisical:latest@sha256:373b80fd9fc34e813b569c5150968e0f30af691d8106855a33805cfbf321698b
           ports:
             - containerPort: 8080
               name: http
