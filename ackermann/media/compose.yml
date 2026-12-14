@@ -1,0 +1,169 @@
+name: media
+
+services:
+  gluetun:
+    image: qmcgaw/gluetun:v3
+    container_name: media-gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      VPN_SERVICE_PROVIDER: protonvpn
+      VPN_TYPE: wireguard
+      WIREGUARD_PRIVATE_KEY: ${WIREGUARD_PRIVATE_KEY}
+      WIREGUARD_ADDRESSES: ${WIREGUARD_ADDRESSES}
+      SERVER_COUNTRIES: United States
+      WIREGUARD_ALLOWED_IPS: 0.0.0.0/0,::/0
+      VPN_PORT_FORWARDING: "on"
+      VPN_PORT_FORWARDING_PROVIDER: protonvpn
+      FIREWALL_OUTBOUND_SUBNETS: 100.64.0.0/10
+      TZ: America/Chicago
+    ports:
+      - 127.0.0.1:9000:9000 # Authentik outpost; Tailnet Serve is the only public route
+      - 127.0.0.1:8096:8096 # Private upstream for Jellyfin; published through Tailscale Serve
+    volumes:
+      - ./gluetun:/gluetun
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9999"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  authentik-outpost:
+    image: ghcr.io/goauthentik/proxy:2026.11.0
+    container_name: media-authentik-outpost
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      AUTHENTIK_HOST: https://sso.pleasedontdmca.me
+      AUTHENTIK_HOST_BROWSER: https://sso.pleasedontdmca.me
+      AUTHENTIK_TOKEN: ${AUTHENTIK_OUTPOST_TOKEN}
+      AUTHENTIK_INSECURE: "false"
+    restart: unless-stopped
+
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: America/Chicago
+    volumes:
+      - ./jellyfin:/config
+      - ./data/media:/data/media
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago]
+    volumes:
+      - ./sonarr:/config
+      - ./data:/data
+    restart: unless-stopped
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago]
+    volumes:
+      - ./radarr:/config
+      - ./data:/data
+    restart: unless-stopped
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago]
+    volumes:
+      - ./prowlarr:/config
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago, WEBUI_PORT=8080]
+    volumes:
+      - ./qbittorrent:/config
+      - ./data/downloads:/data/downloads
+    restart: unless-stopped
+
+  rdt-client:
+    image: rogerfar/rdtclient:latest
+    container_name: rdt-client
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago]
+    volumes:
+      - ./rdt-client:/data/db
+      - ./data/downloads:/data/downloads
+    restart: unless-stopped
+
+  jellyseerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: jellyseerr
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [LOG_LEVEL=info, TZ=America/Chicago]
+    volumes:
+      - ./jellyseerr:/app/config
+    restart: unless-stopped
+
+  trawl:
+    image: ghcr.io/germondai/trawl:latest
+    container_name: trawl
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    shm_size: 1gb
+    environment:
+      BROWSER_POOL_SIZE: "1"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8191/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment: [PUID=1000, PGID=1000, TZ=America/Chicago]
+    volumes:
+      - ./bazarr:/config
+      - ./data/media:/data/media
+    restart: unless-stopped

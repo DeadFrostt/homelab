@@ -106,6 +106,7 @@
       matchPackageNames: [
         "ghcr.io/goauthentik/server",
         "ghcr.io/goauthentik/rac",
+        "ghcr.io/goauthentik/proxy",
       ],
       groupName: "authentik",
       commitMessageTopic: "Authentik",
@@ -236,6 +237,7 @@
       matchPackageNames: [
         "ghcr.io/goauthentik/server",
         "ghcr.io/goauthentik/rac",
+        "ghcr.io/goauthentik/proxy",
       ],
       matchUpdateTypes: ["major"],
       dependencyDashboardApproval: true,
@@ -274,6 +276,16 @@
       groupName: "selfhosted apps",
       schedule: ["after 2am and before 7am on monday"],
       commitMessageTopic: "Selfhosted apps",
+    },
+
+    {
+      // Ackermann media stack (Docker Compose, deployed by hand; see ackermann/media/README.md).
+      // The Authentik outpost is excluded: it moves with the authentik group above.
+      matchFileNames: ["ackermann/media/**"],
+      matchPackageNames: ["!ghcr.io/goauthentik/proxy"],
+      groupName: "ackermann media stack",
+      schedule: ["after 2am and before 7am on monday"],
+      commitMessageTopic: "Ackermann media stack",
     },
 
     {
