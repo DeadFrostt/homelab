@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: synapse-admin
-          image: awesometechnologies/synapse-admin:latest@sha256:a1c1f4662875f51ff1ca556a9eb7c802d9bc40ef58747b9efc163b42da3ad416
+          image: awesometechnologies/synapse-admin:latest@sha256:83fec480806031860b6d4050bf33a367551d2d339f051fe0e090cb21e97caff4
           ports:
             - containerPort: 80
               name: http
