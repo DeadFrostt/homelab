@@ -36,7 +36,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/elie222/rakazo/app@sha256:005b1c1f0aa8db3d3b4ced2be1f3d3b17d19a93538820b40eddf3d320cb1ed62
+          image: ghcr.io/elie222/rakazo/app@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
           imagePullPolicy: IfNotPresent
           workingDir: /app/apps/web
           command:
