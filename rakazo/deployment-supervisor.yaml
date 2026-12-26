@@ -41,7 +41,7 @@ spec:
           - 107
       initContainers:
         - name: prepare-computer-image
-          image: ghcr.io/elie222/rakazo/app@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
+          image: ghcr.io/elie222/rakazo/app@sha256:fbc43d80109c29bb67ae54feb7130fc9ade6fcf521705e31a0b7c4eeaf20343d
           imagePullPolicy: IfNotPresent
           workingDir: /app/infra/sandboxes/supervisor
           command:
@@ -94,7 +94,7 @@ spec:
               mountPath: /var/run/docker.sock
       containers:
         - name: supervisor
-          image: ghcr.io/elie222/rakazo/app@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
+          image: ghcr.io/elie222/rakazo/app@sha256:fbc43d80109c29bb67ae54feb7130fc9ade6fcf521705e31a0b7c4eeaf20343d
           imagePullPolicy: IfNotPresent
           workingDir: /app
           command:
@@ -206,7 +206,7 @@ spec:
             periodSeconds: 30
             failureThreshold: 5
         - name: tailnet-gateway
-          image: ghcr.io/elie222/rakazo/app@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
+          image: ghcr.io/elie222/rakazo/app@sha256:fbc43d80109c29bb67ae54feb7130fc9ade6fcf521705e31a0b7c4eeaf20343d
           command: ["node", "/gateway/proxy.cjs"]
           securityContext:
             allowPrivilegeEscalation: false
