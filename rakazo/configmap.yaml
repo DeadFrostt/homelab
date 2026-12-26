@@ -16,7 +16,7 @@ data:
   SUPERVISOR_PORT: '7091'
   SANDBOX_SCREEN_NETWORK: published
   SANDBOX_COMPUTER_EGRESS: restricted
-  RAKAZO_COMPUTER_IMAGE: ghcr.io/elie222/rakazo/computer@sha256:3ad724e251492ef0f355b9774b12deff3cf30d1cf24ed0858b574c14a9c1a93b
+  RAKAZO_COMPUTER_IMAGE: ghcr.io/elie222/rakazo/computer@sha256:61f2be22a4c6b6a495a9acd2204144730f837840fae5277b5f389686d9a672fa
   RAKAZO_COMPUTER_CPUS: '4'
   RAKAZO_COMPUTER_MEMORY: 4g
   # Swap on top of the memory ceiling so heavy builds are not OOM-killed (0 when unset).
