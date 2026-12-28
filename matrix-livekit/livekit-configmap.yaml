@@ -27,3 +27,7 @@ data:
       external_tls: true
     keys:
       ${LIVEKIT_KEY}: "${LIVEKIT_SECRET}"
+    webhook:
+      api_key: ${LIVEKIT_KEY}
+      urls:
+        - http://auth-service.matrix-livekit.svc.cluster.local:8080/sfu_webhook

@@ -46,6 +46,16 @@ spec:
               # Keep the rendered config readable by that runtime user.
               temporary.chmod(0o644)
               temporary.replace("/data/homeserver.yaml")
+
+              registration_template = Path("/config/lk-jwt-service-registration.yaml.tmpl").read_text()
+              registration = re.sub(r"\$\{([A-Z0-9_]+)\}", substitute, registration_template)
+              registration_missing = sorted(set(re.findall(r"\$\{[A-Z0-9_]+\}", registration)))
+              if registration_missing:
+                  raise SystemExit(f"Unresolved registration variables: {', '.join(registration_missing)}")
+              registration_tmp = Path("/data/lk-jwt-service-registration.yaml.tmp")
+              registration_tmp.write_text(registration)
+              registration_tmp.chmod(0o644)
+              registration_tmp.replace("/data/lk-jwt-service-registration.yaml")
           envFrom:
             - secretRef:
                 name: matrix-env
