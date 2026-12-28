@@ -8,7 +8,7 @@ CONFIG = Path('/etc/homelab-dr')
 CACHE = Path('/var/lib/homelab-dr/cache')
 STAMP = re.compile(r'20[0-9]{6}T[0-9]{6}Z')
 CACHE_BUDGET = 4*1024**3
-APPS = {'gatus','vaultwarden','actual-budget','couch-db','infisical','authentik','zipline','matrix','mas','inbox-zero'}
+APPS = {'gatus','vaultwarden','actual-budget','couch-db','infisical','authentik','zipline','matrix','mas'}
 
 def run(args, **kw):
     env = dict(os.environ); env.pop('JOURNAL_STREAM', None)
