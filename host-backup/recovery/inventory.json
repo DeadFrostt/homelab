@@ -10,8 +10,7 @@
     "couch-db",
     "zipline",
     "matrix",
-    "mas",
-    "inbox-zero"
+    "mas"
   ],
   "initial_recovery": [
     "gatus",
