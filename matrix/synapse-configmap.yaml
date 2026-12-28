@@ -8,6 +8,8 @@ data:
     server_name: "pleasedontdmca.me"
     public_baseurl: https://matrix.pleasedontdmca.me
     serve_server_wellknown: true
+    app_service_config_files:
+      - /data/lk-jwt-service-registration.yaml
     default_identity_server: https://vector.im
     pid_file: /data/homeserver.pid
 
@@ -66,7 +68,11 @@ data:
 
     matrix_rtc:
       transports:
+        - type: m.livekit
+          url: wss://matrixrtc.pleasedontdmca.me/livekit/sfu
+          livekit_service_url: https://matrixrtc.pleasedontdmca.me/livekit/jwt
         - type: livekit
+          url: wss://matrixrtc.pleasedontdmca.me/livekit/sfu
           livekit_service_url: https://matrixrtc.pleasedontdmca.me/livekit/jwt
 
     experimental_features:
@@ -74,6 +80,8 @@ data:
       msc4143_enabled: true
       msc4222_enabled: true
       msc4140_enabled: true
+      msc4502_enabled: true
+      msc4512_enabled: true
 
     max_event_delay_duration: 24h
 
@@ -88,3 +96,17 @@ data:
       enabled: true
       endpoint: http://mas.mas.svc.cluster.local:8080/
       secret: "${SYNAPSE_MAS_SHARED_SECRET}"
+
+  lk-jwt-service-registration.yaml.tmpl: |
+    id: lk-jwt-service
+    as_token: "${LK_JWT_AS_TOKEN}"
+    hs_token: "${LK_JWT_HS_TOKEN}"
+    sender_localpart: _lk_jwt_service
+    namespaces:
+      users:
+        - exclusive: false
+          regex: ".*"
+    url: null
+    io.element.msc4502.scopes: ["urn:matrix:client:io.element.msc4502:rooms:is_joined"]
+    io.element.msc4512.proxy_prefix: "rtc/livekit"
+    io.element.msc4512.proxy_url: "http://auth-service.matrix-livekit.svc.cluster.local:8080"
