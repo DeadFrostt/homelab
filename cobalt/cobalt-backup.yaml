@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: cobalt-api
-          image: ghcr.io/zimpatrick/cobalt:staging@sha256:9020807969f7c76e0edff4275e798cdf9921c5d8c343831e519f77325a410414
+          image: ghcr.io/zimpatrick/cobalt:staging@sha256:e5b10e0f726bf186228bcd89839de5564bb62c63396cc65acb538c4b130a806e
           env:
             - name: API_URL
               value: "https://cobalt.pleasedontdmca.me/"
