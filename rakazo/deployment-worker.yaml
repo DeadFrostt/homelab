@@ -36,7 +36,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: worker
-          image: ghcr.io/elie222/rakazo/app@sha256:eed3255f49200a356299dd4552d275f44742bacd41aa42bc3b586c359dfddfb3
+          image: ghcr.io/elie222/rakazo/app@sha256:ec5aeedc1bc47eedf712c782e31aa420d337c2feef6e93a6c00ffceacd37d855
           imagePullPolicy: IfNotPresent
           workingDir: /app/apps/worker
           command:
