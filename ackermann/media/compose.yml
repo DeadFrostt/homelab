@@ -2,7 +2,7 @@ name: media
 
 services:
   gluetun:
-    image: qmcgaw/gluetun:v3
+    image: qmcgaw/gluetun:v3@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6
     container_name: media-gluetun
     cap_add:
       - NET_ADMIN
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
 
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin:latest
+    image: lscr.io/linuxserver/jellyfin:latest@sha256:934dee66596a9e6c81ea838cb9c436ca22f6fa34642c2b87ca1b36c8e975e924
     container_name: jellyfin
     network_mode: service:gluetun
     depends_on:
@@ -62,7 +62,7 @@ services:
     restart: unless-stopped
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:latest@sha256:ef73b1d80bb71ca20de19b95079b714cab67b685ecf9e6b442cabdbb1da9fbd7
     container_name: sonarr
     network_mode: service:gluetun
     depends_on:
@@ -75,7 +75,7 @@ services:
     restart: unless-stopped
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest
+    image: lscr.io/linuxserver/radarr:latest@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
     container_name: radarr
     network_mode: service:gluetun
     depends_on:
@@ -88,7 +88,7 @@ services:
     restart: unless-stopped
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: lscr.io/linuxserver/prowlarr:latest@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae
     container_name: prowlarr
     network_mode: service:gluetun
     depends_on:
@@ -100,7 +100,7 @@ services:
     restart: unless-stopped
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:latest@sha256:868760f6cfd3c2c5ecb759ddf95767f054cd2d04a4bae5bc5968274b171c6754
     container_name: qbittorrent
     network_mode: service:gluetun
     depends_on:
@@ -113,7 +113,7 @@ services:
     restart: unless-stopped
 
   rdt-client:
-    image: rogerfar/rdtclient:latest
+    image: rogerfar/rdtclient:latest@sha256:a0414b95f95d23b10adb0db5898f80e2b4c7680ea08aa59978bacaf2b57f44c4
     container_name: rdt-client
     network_mode: service:gluetun
     depends_on:
@@ -126,7 +126,7 @@ services:
     restart: unless-stopped
 
   jellyseerr:
-    image: ghcr.io/seerr-team/seerr:latest
+    image: ghcr.io/seerr-team/seerr:latest@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
     container_name: jellyseerr
     network_mode: service:gluetun
     depends_on:
@@ -138,7 +138,7 @@ services:
     restart: unless-stopped
 
   trawl:
-    image: ghcr.io/germondai/trawl:latest
+    image: ghcr.io/germondai/trawl:latest@sha256:d7fedd0172e3f47d1535908c86a90852d63af1ff04cbc4d9a8ab033df4a15b5d
     container_name: trawl
     network_mode: service:gluetun
     depends_on:
@@ -156,7 +156,7 @@ services:
     restart: unless-stopped
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
+    image: lscr.io/linuxserver/bazarr:latest@sha256:8407a4208d7588b6dea994dec1e51268cf749c88d2931239d720fe01f0c44966
     container_name: bazarr
     network_mode: service:gluetun
     depends_on:
