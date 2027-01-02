@@ -36,7 +36,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/elie222/rakazo/app@sha256:ec5aeedc1bc47eedf712c782e31aa420d337c2feef6e93a6c00ffceacd37d855
+          image: ghcr.io/elie222/rakazo/app@sha256:cbba7e169d628afb8279798b210fe028fd2897867310eb0c7722afc9ae7f64c6
           imagePullPolicy: IfNotPresent
           workingDir: /app/apps/api
           command:
